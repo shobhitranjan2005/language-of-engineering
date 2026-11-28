@@ -1,0 +1,96 @@
+[{"stream_name":"stdout","time":13.692412368,"data":"Tesla T4 | train 87,660 maps 1959-01-01..2018-12-31 | val 2,924 | test 2,960 maps 2021-01-01..2023-01-10\n"}
+,{"stream_name":"stdout","time":13.791743694,"data":"model 141,209 params (v1: 57,449) | G = 16 x 8 = 128 values | 2,048 variables per map, each with 256 write + 256 read weights\n"}
+,{"stream_name":"stdout","time":15.012258386,"data":"PCA (same 128 numbers) on val: avg error 0.85 C | within +-5.1: 97.34%   \u003c- the line to beat\n"}
+,{"stream_name":"stdout","time":17.21561864,"data":"smoke test OK\n"}
+,{"stream_name":"stdout","time":33.268058733,"data":"step     303 |  0.2 min | loss 0.033101 | val avg error 5.69 steps (2.97 C) | within +-5.1:  62.69% [######...................]\n"}
+,{"stream_name":"stdout","time":33.268144218,"data":"speed: 30 steps/s (v1: 13) -\u003e about 8,976 steps in 5 min\n"}
+,{"stream_name":"stdout","time":43.377224794,"data":"step     618 |  0.3 min | loss 0.003239 | val avg error 4.95 steps (2.58 C) | within +-5.1:  68.17% [#########................]\n"}
+,{"stream_name":"stdout","time":53.491004984,"data":"step     928 |  0.5 min | loss 0.002820 | val avg error 4.56 steps (2.38 C) | within +-5.1:  71.47% [###########..............]\n"}
+,{"stream_name":"stdout","time":63.602478545,"data":"step   1,232 |  0.7 min | loss 0.002527 | val avg error 4.36 steps (2.27 C) | within +-5.1:  72.97% [###########..............]\n"}
+,{"stream_name":"stdout","time":73.714600393,"data":"step   1,530 |  0.8 min | loss 0.002186 | val avg error 3.97 steps (2.07 C) | within +-5.1:  76.56% [#############............]\n"}
+,{"stream_name":"stdout","time":83.844513981,"data":"step   1,823 |  1.0 min | loss 0.002049 | val avg error 3.84 steps (2.00 C) | within +-5.1:  77.48% [##############...........]\n"}
+,{"stream_name":"stdout","time":93.969895542,"data":"step   2,115 |  1.2 min | loss 0.001986 | val avg error 3.72 steps (1.94 C) | within +-5.1:  78.24% [##############...........]\n"}
+,{"stream_name":"stdout","time":104.075081951,"data":"step   2,411 |  1.3 min | loss 0.001881 | val avg error 3.60 steps (1.88 C) | within +-5.1:  79.11% [###############..........]\n"}
+,{"stream_name":"stdout","time":114.18658874,"data":"step   2,711 |  1.5 min | loss 0.001598 | val avg error 3.31 steps (1.73 C) | within +-5.1:  81.34% [################.........]\n"}
+,{"stream_name":"stdout","time":124.301213477,"data":"step   3,013 |  1.7 min | loss 0.001433 | val avg error 3.26 steps (1.70 C) | within +-5.1:  81.80% [################.........]\n"}
+,{"stream_name":"stdout","time":124.301324633,"data":"% within +-5.1 | one column = one log line (about 10 s) | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":124.301337774,"data":" 97.5 |---------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":124.301343096,"data":" 95.0 |---------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":124.301347585,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":124.301351987,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":124.301362018,"data":" 87.5 |---------- v1 87.9%\n"}
+,{"stream_name":"stdout","time":124.301365809,"data":" 85.0 |\n"}
+,{"stream_name":"stdout","time":124.30136881,"data":" 82.5 |\n"}
+,{"stream_name":"stdout","time":124.301372059,"data":" 80.0 |        **\n"}
+,{"stream_name":"stdout","time":124.301375031,"data":" 77.5 |      **\n"}
+,{"stream_name":"stdout","time":124.301377947,"data":" 75.0 |    **\n"}
+,{"stream_name":"stdout","time":124.301380828,"data":" 72.5 |   *\n"}
+,{"stream_name":"stdout","time":124.301383697,"data":" 70.0 |  *\n"}
+,{"stream_name":"stdout","time":124.301386629,"data":" 67.5 | *\n"}
+,{"stream_name":"stdout","time":124.301390017,"data":" 65.0 |\n"}
+,{"stream_name":"stdout","time":124.301393275,"data":" 62.5 |*\n"}
+,{"stream_name":"stdout","time":124.301412492,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":124.301415058,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":124.301417361,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":124.301419739,"data":" 52.5 |\n"}
+,{"stream_name":"stdout","time":124.301422078,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":124.301424417,"data":"      +----------\u003e time\n"}
+,{"stream_name":"stdout","time":134.413274212,"data":"step   3,315 |  1.9 min | loss 0.001325 | val avg error 3.15 steps (1.64 C) | within +-5.1:  82.76% [################.........]\n"}
+,{"stream_name":"stdout","time":144.521811196,"data":"step   3,616 |  2.0 min | loss 0.001253 | val avg error 3.07 steps (1.60 C) | within +-5.1:  83.52% [#################........]\n"}
+,{"stream_name":"stdout","time":154.633093273,"data":"step   3,915 |  2.2 min | loss 0.001212 | val avg error 3.14 steps (1.64 C) | within +-5.1:  82.81% [################.........]\n"}
+,{"stream_name":"stdout","time":164.746621332,"data":"step   4,212 |  2.4 min | loss 0.001187 | val avg error 3.01 steps (1.57 C) | within +-5.1:  84.02% [#################........]\n"}
+,{"stream_name":"stdout","time":174.876789583,"data":"step   4,509 |  2.5 min | loss 0.001167 | val avg error 2.98 steps (1.56 C) | within +-5.1:  84.23% [#################........]\n"}
+,{"stream_name":"stdout","time":184.995310815,"data":"step   4,806 |  2.7 min | loss 0.001153 | val avg error 2.97 steps (1.55 C) | within +-5.1:  84.36% [#################........]\n"}
+,{"stream_name":"stdout","time":195.121221181,"data":"step   5,105 |  2.9 min | loss 0.001139 | val avg error 2.96 steps (1.54 C) | within +-5.1:  84.48% [#################........]\n"}
+,{"stream_name":"stdout","time":205.253803736,"data":"step   5,405 |  3.0 min | loss 0.001129 | val avg error 2.95 steps (1.54 C) | within +-5.1:  84.55% [#################........]\n"}
+,{"stream_name":"stdout","time":215.388951998,"data":"step   5,706 |  3.2 min | loss 0.001119 | val avg error 2.93 steps (1.53 C) | within +-5.1:  84.75% [#################........]\n"}
+,{"stream_name":"stdout","time":225.503613874,"data":"step   6,006 |  3.4 min | loss 0.001110 | val avg error 2.92 steps (1.52 C) | within +-5.1:  84.81% [#################........]\n"}
+,{"stream_name":"stdout","time":225.504670145,"data":"% within +-5.1 | one column = one log line (about 10 s) | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":225.504690947,"data":" 97.5 |-------------------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":225.504697895,"data":" 95.0 |-------------------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":225.504704239,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":225.504708973,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":225.504713828,"data":" 87.5 |-------------------- v1 87.9%\n"}
+,{"stream_name":"stdout","time":225.504718613,"data":" 85.0 |\n"}
+,{"stream_name":"stdout","time":225.504723144,"data":" 82.5 |          **********\n"}
+,{"stream_name":"stdout","time":225.504728581,"data":" 80.0 |        **\n"}
+,{"stream_name":"stdout","time":225.504733383,"data":" 77.5 |      **\n"}
+,{"stream_name":"stdout","time":225.50473878,"data":" 75.0 |    **\n"}
+,{"stream_name":"stdout","time":225.504744531,"data":" 72.5 |   *\n"}
+,{"stream_name":"stdout","time":225.504749641,"data":" 70.0 |  *\n"}
+,{"stream_name":"stdout","time":225.504754677,"data":" 67.5 | *\n"}
+,{"stream_name":"stdout","time":225.504759411,"data":" 65.0 |\n"}
+,{"stream_name":"stdout","time":225.504764492,"data":" 62.5 |*\n"}
+,{"stream_name":"stdout","time":225.504769641,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":225.504774255,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":225.504797712,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":225.504801706,"data":" 52.5 |\n"}
+,{"stream_name":"stdout","time":225.504805042,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":225.504808469,"data":"      +--------------------\u003e time\n"}
+,{"stream_name":"stdout","time":235.608060007,"data":"step   6,305 |  3.5 min | loss 0.001102 | val avg error 2.91 steps (1.52 C) | within +-5.1:  84.93% [#################........]\n"}
+,{"stream_name":"stdout","time":245.733947333,"data":"step   6,604 |  3.7 min | loss 0.001092 | val avg error 2.89 steps (1.51 C) | within +-5.1:  85.04% [##################.......]\n"}
+,{"stream_name":"stdout","time":255.858764044,"data":"step   6,903 |  3.9 min | loss 0.001080 | val avg error 2.87 steps (1.49 C) | within +-5.1:  85.21% [##################.......]\n"}
+,{"stream_name":"stdout","time":265.978211503,"data":"step   7,202 |  4.0 min | loss 0.001064 | val avg error 2.85 steps (1.49 C) | within +-5.1:  85.38% [##################.......]\n"}
+,{"stream_name":"stdout","time":276.10262232,"data":"step   7,501 |  4.2 min | loss 0.001049 | val avg error 2.84 steps (1.48 C) | within +-5.1:  85.51% [##################.......]\n"}
+,{"stream_name":"stdout","time":286.218452545,"data":"step   7,800 |  4.4 min | loss 0.001039 | val avg error 2.83 steps (1.48 C) | within +-5.1:  85.62% [##################.......]\n"}
+,{"stream_name":"stdout","time":296.357774294,"data":"step   8,100 |  4.6 min | loss 0.001029 | val avg error 2.82 steps (1.47 C) | within +-5.1:  85.72% [##################.......]\n"}
+,{"stream_name":"stdout","time":306.496767306,"data":"step   8,400 |  4.7 min | loss 0.001023 | val avg error 2.82 steps (1.47 C) | within +-5.1:  85.75% [##################.......]\n"}
+,{"stream_name":"stdout","time":316.630202368,"data":"step   8,700 |  4.9 min | loss 0.001020 | val avg error 2.81 steps (1.47 C) | within +-5.1:  85.78% [##################.......]\n"}
+,{"stream_name":"stdout","time":323.262605461,"data":"step   8,896 |  5.0 min | loss 0.001020 | val avg error 2.81 steps (1.47 C) | within +-5.1:  85.78% [##################.......]\n"}
+,{"stream_name":"stdout","time":323.71618448,"data":"\n"}
+,{"stream_name":"stdout","time":323.716251763,"data":"=== TEST (2021-2023, maps never seen in training) | v2 trained 8,896 steps in 5.0 min ===\n"}
+,{"stream_name":"stdout","time":323.716259631,"data":"v2 (this run)           avg error  2.84 steps (1.48 C) | within +-5.1:  85.72% | within +-7.65:  92.62% | worst 1%: 14.0 | max: 38\n"}
+,{"stream_name":"stdout","time":323.7162652,"data":"v1 (last run)           avg error  2.65 steps (1.38 C) | within +-5.1:  87.83% | within +-7.65:  94.38% | worst 1%: 12.0 | max: 36\n"}
+,{"stream_name":"stdout","time":323.716271185,"data":"v0                      avg error  3.21 steps (1.67 C) | within +-5.1:  82.51% | within +-7.65:  90.57% | worst 1%: 15.0 | max: 46\n"}
+,{"stream_name":"stdout","time":323.716277232,"data":"PCA (same 128 numbers)  avg error  1.64 steps (0.85 C) | within +-5.1:  97.24% | within +-7.65:  99.32% | worst 1%: 7.0 | max: 25\n"}
+,{"stream_name":"stdout","time":323.716282292,"data":"mean map only           avg error  9.62 steps (5.02 C) | within +-5.1:  51.17% | within +-7.65:  59.68% | worst 1%: 45.0 | max: 91\n"}
+,{"stream_name":"stdout","time":323.716288667,"data":"rules: v2 141,209 params | v1 57,449 params | PCA 264,192 numbers\n"}
+,{"stream_name":"stdout","time":325.053098836,"data":"\u003cIPython.core.display.Image object\u003e\n"}
+,{"stream_name":"stdout","time":325.723423998,"data":"\u003cIPython.core.display.Image object\u003e\n"}
+,{"stream_name":"stderr","time":331.575611519,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":331.575692523,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":331.85243362,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":331.852484552,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":332.691995631,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":333.33442251,"data":"[NbConvertApp] Writing 421005 bytes to __results__.html\n"}
+]

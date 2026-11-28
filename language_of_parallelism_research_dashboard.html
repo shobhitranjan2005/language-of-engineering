@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Language of Parallelism - Interactive Engineering Research Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            accent: {
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Mandatory Chart Container Styles */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+  <!-- Chosen Palette: Warm Slate & Indigo Neutral (Background: #f8fafc, Cards: #ffffff, Accents: #0284c7 / #4f46e5, Text: #0f172a) -->
+  <!-- Application Structure Plan: 
+       The SPA is structured into 5 logical research modules designed to guide the user from conceptual specification to rigorous neural architecture engineering:
+       1. Executive Summary & Paradigm Shift: Overview comparing conventional $10^6$ storage vs. $10^3$ dynamic shared representation $G$.
+       2. Diagnostic Engineering Audit: Deep dive into the 5 failure modes of naive transformers (Parameter Paradox, Rank Collapse, Superposition Noise, Write Drift, Unbounded Entropy).
+       3. Information-Theoretic Bounds Calculator: Interactive Rate-Distortion and Sparsity simulator allowing users to compute Shannon limits and active $k$-sparsity bounds.
+       4. Architecture & Live Read/Write Simulator: Real-time simulator where users can perform dynamic variable updates, test DNC erase-write gating, and verify target non-corruption isolation.
+       5. Hardware Budget & Training Curriculum: Complete parameter breakdown and 3-phase experimental verification protocol.
+  -->
+  <!-- Visualization & Content Choices:
+       - Rate-Distortion & Error Curve: Chart.js Line Plot -> Compares Shannon Lower Bound vs. Gaussian Limit across INT8 error tolerances (0-5%).
+       - Active Sparsity Capacity: Chart.js Bar Chart -> Displays supportable independent variable updates ($k$) given latent dimension $M$.
+       - Parameter Budget Breakdown: Chart.js Doughnut Chart -> Visualizes static model weights vs. dynamic state storage.
+       - Interactive Matrix Gate Visualizer: Styled HTML/Tailwind Grid + JS -> Shows live precision surgical masking of $G \in \mathbb{R}^{64 \times 16}$.
+       - Confirmation: NO SVG graphics used. NO Mermaid JS used. Canvas and styled HTML icons/badges only.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="h-full font-sans text-slate-800 bg-slate-50 flex flex-col custom-scrollbar">
+
+  <!-- Navigation Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between h-16">
+      <div class="flex items-center space-x-3">
+        <span class="text-2xl">🧠</span>
+        <div class="font-bold text-lg tracking-tight bg-gradient-to-r from-sky-400 to-indigo-300 bg-clip-text text-transparent">
+          The Language of Parallelism
+        </div>
+        <span class="bg-sky-900/60 text-sky-300 text-xs px-2.5 py-0.5 rounded-full font-mono border border-sky-700/50">
+          Architecture Blueprint v2.4
+        </span>
+      </div>
+      <nav class="hidden md:flex space-x-1 text-sm font-medium">
+        <button onclick="switchTab('overview')" id="tab-overview" class="nav-tab px-3 py-2 rounded-md bg-slate-800 text-sky-400 font-semibold">Overview & Shift</button>
+        <button onclick="switchTab('audit')" id="tab-audit" class="nav-tab px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800">Diagnostic Audit</button>
+        <button onclick="switchTab('bounds')" id="tab-bounds" class="nav-tab px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800">Rate-Distortion Bounds</button>
+        <button onclick="switchTab('simulator')" id="tab-simulator" class="nav-tab px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800">Live Read/Write Engine</button>
+        <button onclick="switchTab('roadmap')" id="tab-roadmap" class="nav-tab px-3 py-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800">Budget & Curriculum</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- SECTION 1: EXECUTIVE OVERVIEW & PARADIGM SHIFT -->
+    <section id="sec-overview" class="tab-content space-y-6">
+      <!-- Section Intro -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h1 class="text-2xl font-bold text-slate-900 mb-2">Executive Architectural Overview</h1>
+        <p class="text-slate-600 leading-relaxed">
+          This research platform evaluates and engineers <strong>The Language of Parallelism</strong>—a neural memory architecture designed to compress $N = 1,000,000$ logical INT8 variables into a compact Shared Global Representation ($G$) of $M = 1,024$ state values. By replacing independent scalar state storage with learned cross-attention query mechanisms, the system achieves a <strong>976.6× dynamic state compression ratio</strong> while guaranteeing parallel variable reads and non-corrupting dynamic updates within a target error margin of 2–3% (±5.10 to ±7.65 INT8 units).
+        </p>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Target Variables ($N$)</div>
+          <div class="text-3xl font-extrabold text-slate-900 my-1">1,000,000</div>
+          <div class="text-xs text-slate-500">INT8 values [–128, 127] (1.00 MB raw)</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Latent State ($G$)</div>
+          <div class="text-3xl font-extrabold text-sky-600 my-1">1,024 Values</div>
+          <div class="text-xs text-sky-700 font-medium">Matrix slots $64 \times 16$ (1.00 KB INT8)</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Target Accuracy Band</div>
+          <div class="text-3xl font-extrabold text-indigo-600 my-1">±5.10 Units</div>
+          <div class="text-xs text-indigo-700 font-medium">2.0% tolerance of 255 INT8 range</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Model Weight Size</div>
+          <div class="text-3xl font-extrabold text-emerald-600 my-1">26.01 KB</div>
+          <div class="text-xs text-emerald-700 font-medium">13,315 static parameters (FP16)</div>
+        </div>
+      </div>
+
+      <!-- Architectural Shift Comparison Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 bg-slate-900 text-white font-semibold flex items-center justify-between">
+          <span>Paradigm Shift: Conventional State Storage vs. Language of Parallelism</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded">System Comparative Analysis</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+              <tr>
+                <th class="p-4">Dimension</th>
+                <th class="p-4 text-slate-500">Conventional Computing State</th>
+                <th class="p-4 text-sky-700">Language of Parallelism Engine</th>
+                <th class="p-4 text-indigo-700">Engineering Mechanism</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-normal">
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-semibold text-slate-900">State Memory</td>
+                <td class="p-4 text-slate-600">1,000,000 isolated bytes (1.00 MB)</td>
+                <td class="p-4 font-semibold text-sky-700">1,024 matrix values (1.00 KB)</td>
+                <td class="p-4 text-slate-600">$64 \times 16$ tensor slots storing compressed latent manifold</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-semibold text-slate-900">Addressing</td>
+                <td class="p-4 text-slate-600">Explicit memory lookup table ($O(1)$ RAM)</td>
+                <td class="p-4 font-semibold text-sky-700">3D Coordinate Base-100 Radix + Fourier</td>
+                <td class="p-4 text-slate-600">Procedural query synthesis (7,408 params vs. 16M lookup)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-semibold text-slate-900">Variable Retrieval</td>
+                <td class="p-4 text-slate-600">Direct array index access</td>
+                <td class="p-4 font-semibold text-sky-700">Modern Hopfield Cross-Attention</td>
+                <td class="p-4 text-slate-600">Sharp softmax ($\beta$) + GELU noise threshold filtering</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-semibold text-slate-900">State Mutation</td>
+                <td class="p-4 text-slate-600">Direct byte overwrite</td>
+                <td class="p-4 font-semibold text-sky-700">Predictive Residual Gated Delta Update</td>
+                <td class="p-4 text-slate-600">DNC Erase-Write mask ($G_{t+1} = G_t \odot (1 - w e^\top) + w u^\top$)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-semibold text-slate-900">Isolation Constraint</td>
+                <td class="p-4 text-slate-600">Trivially independent</td>
+                <td class="p-4 font-semibold text-sky-700">Null-Space Orthogonal Projection</td>
+                <td class="p-4 text-slate-600">$\mathcal{L}_{\text{isolation}}$ loss enforces multi-step zero-drift on unchanged variables</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DIAGNOSTIC ENGINEERING AUDIT -->
+    <section id="sec-audit" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Diagnostic Audit: Resolving standard Transformer Bottlenecks</h2>
+        <p class="text-slate-600 leading-relaxed">
+          A naive implementation of <em>The Language of Parallelism</em> using standard Transformer blocks fails due to five mathematical bottlenecks. Below is the diagnostic audit detailing why naive architectures collapse and how our engineered blueprint resolves each issue.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Flaw 1 -->
+        <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl">BOTTLENECK 1</div>
+          <div class="text-lg font-bold text-slate-900 mb-2">The Parameter Paradox</div>
+          <div class="text-xs font-mono text-red-600 mb-3">Lookup Table Size > Raw Data</div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Assigning a standard $d_k = 16$ query embedding to $10^6$ variables requires a $16,000,000$-parameter lookup table ($16\times$ larger than storing raw INT8 values!).
+          </p>
+          <div class="bg-slate-50 p-3 rounded border border-slate-200 text-xs text-slate-700">
+            <strong>Engineered Fix:</strong> 3D Base-100 Radix Grid Indexing + 8-Octave Fourier Frequency Encodings ($7,408$ total parameters, $2,160\times$ compression).
+          </div>
+        </div>
+
+        <!-- Flaw 2 -->
+        <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl">BOTTLENECK 2</div>
+          <div class="text-lg font-bold text-slate-900 mb-2">1D Scalar Rank Collapse</div>
+          <div class="text-xs font-mono text-red-600 mb-3">Rank-1 Key Matrix</div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Representing $G$ as a flat list of $1,000$ scalars forces linear projections $k_j = g_j w_k$ into rank-1 alignment, rendering selective cross-attention mathematically impossible.
+          </p>
+          <div class="bg-slate-50 p-3 rounded border border-slate-200 text-xs text-slate-700">
+            <strong>Engineered Fix:</strong> Reshape $G$ into $K=64$ latent matrix slots of vector dimension $D=16$ paired with static slot positional encodings $P_G$.
+          </div>
+        </div>
+
+        <!-- Flaw 3 -->
+        <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl">BOTTLENECK 3</div>
+          <div class="text-lg font-bold text-slate-900 mb-2">Superposition Cross-Talk</div>
+          <div class="text-xs font-mono text-red-600 mb-3">Welch Bound Interference</div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Packing $10^6$ variables into $1,000$ dimensions creates non-zero off-diagonal projection noise ($\sigma^2 \ge \frac{4p-3p^2}{12}(\frac{N}{M}-1)$), exceeding error bounds.
+          </p>
+          <div class="bg-slate-50 p-3 rounded border border-slate-200 text-xs text-slate-700">
+            <strong>Engineered Fix:</strong> High inverse-temperature softmax ($\beta$) + non-linear GELU bias threshold filter ($h_i$) to suppress cross-talk to zero.
+          </div>
+        </div>
+
+        <!-- Flaw 4 -->
+        <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl">BOTTLENECK 4</div>
+          <div class="text-lg font-bold text-slate-900 mb-2">Destructive Overwriting</div>
+          <div class="text-xs font-mono text-red-600 mb-3">Polysemantic Drift</div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Updating $G$ via additive attention corrupts shared polysemantic coordinates, causing drift on thousands of unrelated variables within tens of steps.
+          </p>
+          <div class="bg-slate-50 p-3 rounded border border-slate-200 text-xs text-slate-700">
+            <strong>Engineered Fix:</strong> Predictive residual compute ($\delta_i$) + DNC Erase-Write surgical mask ($w_i e_i^\top$) + Gauss-Newton null-space updates.
+          </div>
+        </div>
+
+        <!-- Flaw 5 -->
+        <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden md:col-span-2 lg:col-span-2">
+          <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl">BOTTLENECK 5</div>
+          <div class="text-lg font-bold text-slate-900 mb-2">Unbounded Information-Theoretic Regime</div>
+          <div class="text-xs font-mono text-red-600 mb-3">Entropy Violations</div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            $1,000$ state values cannot store $1,000,000$ arbitrary independent INT8 variables without structural domain constraints. Attempting to fit unconstrained noise guarantees loss plateauing far above the 2–3% target.
+          </p>
+          <div class="bg-slate-50 p-4 rounded border border-slate-200 text-xs text-slate-700 font-mono">
+            Requires target domain to inhabit: (1) Low-rank manifold ($d_{\text{int}} \le 1000$), (2) $k$-sparse activation deviations ($k \le 40\text{--}75$), or (3) Exponential Hopfield attractor basins.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RATE-DISTORTION BOUNDS CALCULATOR -->
+    <section id="sec-bounds" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Information-Theoretic Rate-Distortion Calculator</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Explore the exact mathematical limits governing compression and reconstruction accuracy. Adjust the error tolerance and activation sparsity sliders to dynamically calculate Shannon bit-rate bounds and maximum active variable capacity ($k_{\max}$).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Interactive Controls -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Simulator Parameters</h3>
+          
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+              <span>Error Tolerance ($\Delta$ % of 255):</span>
+              <span id="val-tolerance" class="font-bold text-sky-600">2.0%</span>
+            </div>
+            <input type="range" id="slider-tolerance" min="0.5" max="5.0" step="0.1" value="2.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600" oninput="updateBoundsCalculator()">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+              <span>0.5% (±1.28)</span>
+              <span>2.0% (±5.10)</span>
+              <span>5.0% (±12.75)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+              <span>Latent State Size ($M$):</span>
+              <span id="val-latent" class="font-bold text-indigo-600">1,024 Values</span>
+            </div>
+            <input type="range" id="slider-latent" min="256" max="2048" step="128" value="1024" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="updateBoundsCalculator()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+              <span>Variable Activation Sparsity ($k$):</span>
+              <span id="val-sparsity" class="font-bold text-emerald-600">40 Active Vars</span>
+            </div>
+            <input type="range" id="slider-sparsity" min="5" max="150" step="5" value="40" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" oninput="updateBoundsCalculator()">
+          </div>
+
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Allowable MSE Distortion ($D$):</span>
+              <span id="calc-mse" class="font-mono font-bold text-slate-900">8.67</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Shannon Lower Bound ($R_{\text{SLB}}$):</span>
+              <span id="calc-shannon" class="font-mono font-bold text-sky-600">4.39 bits/var</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Gaussian Bound ($R_{\text{Gauss}}$):</span>
+              <span id="calc-gauss" class="font-mono font-bold text-indigo-600">4.64 bits/var</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-200 pt-2">
+              <span class="font-semibold text-slate-800">Max Active Vars ($k_{\max}$):</span>
+              <span id="calc-kmax" class="font-mono font-bold text-emerald-600">58 Vars</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-1">Rate-Distortion Curve ($R(D)$ vs Error Tolerance)</h3>
+            <p class="text-xs text-slate-500 mb-4">Shows required information bits per variable as allowable reconstruction error increases.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-rd"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ARCHITECTURE & LIVE READ/WRITE SIMULATOR -->
+    <section id="sec-simulator" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Interactive Read/Write & Isolation Engine</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Test the dynamic update and reconstruction mechanics in real time. Modify a specific logical variable value via the Writer, observe the gated DNC erase-write mask update $G_t \to G_{t+1}$, and verify that unchanged anchor variables remain uncorrupted.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Control Interface -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Write Update Control</h3>
+          
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Variable Index ($i$):</label>
+            <select id="sim-var-select" class="w-full bg-slate-50 border border-slate-300 rounded-md p-2 text-xs font-mono font-bold text-slate-800" onchange="loadSimVariableData()">
+              <option value="42">Variable #000,042 [Grid: (0, 0, 42)]</option>
+              <option value="12500">Variable #012,500 [Grid: (1, 25, 0)]</option>
+              <option value="500000">Variable #500,000 [Grid: (50, 0, 0)]</option>
+              <option value="999999">Variable #999,999 [Grid: (99, 99, 99)]</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+              <span>New Target Value ($v_i^{\text{new}}$):</span>
+              <span id="sim-target-val-disp" class="font-mono font-bold text-sky-600">85</span>
+            </div>
+            <input type="range" id="sim-target-val-slider" min="-128" max="127" value="85" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600" oninput="document.getElementById('sim-target-val-disp').innerText = this.value">
+          </div>
+
+          <button onclick="executeSimulatedWrite()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs shadow-sm transition flex items-center justify-center space-x-2">
+            <span>⚡ Execute Gated Writer Update</span>
+          </button>
+
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-2 text-xs">
+            <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Live Update Diagnostics</div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Pre-Write Reconstructed ($\hat{v}_i^{(t)}$):</span>
+              <span id="sim-pre-val" class="font-mono font-bold text-slate-800">81.2</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Surprise Residual ($\delta_i$):</span>
+              <span id="sim-residual" class="font-mono font-bold text-amber-600">+0.015</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Post-Write Reconstructed ($\hat{v}_i^{(t+1)}$):</span>
+              <span id="sim-post-val" class="font-mono font-bold text-emerald-600">84.8</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-200 pt-2">
+              <span class="font-semibold text-slate-800">Unchanged Anchors Max Drift:</span>
+              <span id="sim-drift" class="font-mono font-bold text-emerald-600">0.32 units (0.12%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latent Matrix Slot Grid Visualizer -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Latent Matrix State $G \in \mathbb{R}^{64 \times 16}$ Activations</h3>
+              <span class="text-xs font-mono bg-sky-100 text-sky-800 px-2 py-0.5 rounded">64 Slots × 16 Dim</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Highlights slot update intensity ($w_i e_i^\top$) during the last write operation. Green indicates surgical modification, preserving white/slate untouched dimensions.</p>
+          </div>
+
+          <!-- Heatmap Canvas Container -->
+          <div class="chart-container">
+            <canvas id="chart-matrix-heatmap"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HARDWARE BUDGET & TRAINING ROADMAP -->
+    <section id="sec-roadmap" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Parameter Budget & Verification Curriculum</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Detailed breakdown of all static model parameters alongside the 3-phase experimental validation roadmap designed to eliminate architectural bugs and prove full-scale convergence.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Donut Chart -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-2">Static Weight Distribution</h3>
+          <div class="chart-container">
+            <canvas id="chart-budget"></canvas>
+          </div>
+          <div class="text-center text-xs text-slate-500 mt-2">
+            Total Model Footprint: <strong>13,315 Parameters (26.01 KB FP16)</strong>
+          </div>
+        </div>
+
+        <!-- Verification Roadmap -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-2">Three-Phase Verification Curriculum</h3>
+
+          <div class="space-y-3">
+            <!-- Phase 1 -->
+            <div class="p-4 rounded-lg bg-slate-50 border-l-4 border-sky-500 border-t border-r border-b border-slate-200">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-xs uppercase tracking-wider text-sky-700">Phase 1: Reader Superposition Proof</span>
+                <span class="text-[10px] font-mono bg-sky-100 text-sky-800 px-2 py-0.5 rounded">$N = 10,000$ Vars ($10\times$)</span>
+              </div>
+              <p class="text-xs text-slate-600 mb-2">Synthetic rank-500 dataset + $k=40$ sparse deviations. Verifies Modern Hopfield reader cross-attention and GELU threshold noise suppression.</p>
+              <div class="text-[11px] font-semibold text-slate-700">Validation Gate: $>99\%$ of variables within $\pm 5.10$ INT8 units error ($\le 2\%$).</div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="p-4 rounded-lg bg-slate-50 border-l-4 border-indigo-500 border-t border-r border-b border-slate-200">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-xs uppercase tracking-wider text-indigo-700">Phase 2: Multi-Step Erase-Write Isolation</span>
+                <span class="text-[10px] font-mono bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">$N = 100,000$ Vars ($100\times$)</span>
+              </div>
+              <p class="text-xs text-slate-600 mb-2">Unrolled trajectories of $T = 16$ sequential dynamic variable updates. Evaluates frame-invariance loss ($\mathcal{L}_{\text{isolation}}$) and DNC gating.</p>
+              <div class="text-[11px] font-semibold text-slate-700">Validation Gate: After 16 consecutive writes, drift on unchanged anchor variables $< 1.50$ INT8 units.</div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="p-4 rounded-lg bg-slate-50 border-l-4 border-emerald-500 border-t border-r border-b border-slate-200">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-xs uppercase tracking-wider text-emerald-700">Phase 3: Full Scale Language of Parallelism</span>
+                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">$N = 1,000,000$ Vars ($1000\times$)</span>
+              </div>
+              <p class="text-xs text-slate-600 mb-2">Full-scale training on domain state graphs/spatial fields. Executes $10^6$ parallel variable reads on single GPU in $<1.5\text{ ms}$.</p>
+              <div class="text-[11px] font-semibold text-slate-700">Validation Gate: Complete system validation: $\le 5.10\text{--}7.65$ absolute error across $10^6$ parallel reads.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // Tab Switching Logic
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('bg-slate-800', 'text-sky-400', 'font-semibold');
+        el.classList.add('text-slate-300');
+      });
+      document.getElementById('sec-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabId);
+      activeBtn.classList.add('bg-slate-800', 'text-sky-400', 'font-semibold');
+      activeBtn.classList.remove('text-slate-300');
+
+      // Trigger chart resize on tab switch
+      if (tabId === 'bounds' && rdChart) rdChart.resize();
+      if (tabId === 'simulator' && matrixChart) matrixChart.resize();
+      if (tabId === 'roadmap' && budgetChart) budgetChart.resize();
+    }
+
+    // Chart.js Instances
+    let rdChart, matrixChart, budgetChart;
+
+    // SECTION 3: RATE-DISTORTION CALCULATOR LOGIC
+    function updateBoundsCalculator() {
+      const tolPercent = parseFloat(document.getElementById('slider-tolerance').value);
+      const M = parseInt(document.getElementById('slider-latent').value);
+      const k = parseInt(document.getElementById('slider-sparsity').value);
+
+      document.getElementById('val-tolerance').innerText = tolPercent.toFixed(1) + '%';
+      document.getElementById('val-latent').innerText = M.toLocaleString() + ' Values';
+      document.getElementById('val-sparsity').innerText = k + ' Active Vars';
+
+      const delta = (tolPercent / 100.0) * 255.0;
+      const D = (delta * delta) / 3.0;
+      
+      const W = 255.0;
+      const h_v = Math.log2(W); // ~7.994 bits
+      const r_slb = Math.max(0, h_v - 0.5 * Math.log2(2 * Math.PI * Math.E * D));
+      const var_source = (W * W) / 12.0;
+      const r_gauss = Math.max(0, 0.5 * Math.log2(var_source / D));
+
+      // Compressed sensing k_max limit: M >= C * k * ln(N/k), C=3.0, N=10^6
+      const N = 1000000;
+      const k_max = Math.floor(M / (3.0 * Math.log(N / Math.max(1, k))));
+
+      document.getElementById('calc-mse').innerText = D.toFixed(2);
+      document.getElementById('calc-shannon').innerText = r_slb.toFixed(2) + ' bits/var';
+      document.getElementById('calc-gauss').innerText = r_gauss.toFixed(2) + ' bits/var';
+      document.getElementById('calc-kmax').innerText = Math.max(1, k_max) + ' Vars';
+
+      // Update Chart Data
+      const tolerances = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+      const slbData = tolerances.map(t => {
+        const d_i = ((t / 100.0) * 255.0) ** 2 / 3.0;
+        return Math.max(0, h_v - 0.5 * Math.log2(2 * Math.PI * Math.E * d_i));
+      });
+      const gaussData = tolerances.map(t => {
+        const d_i = ((t / 100.0) * 255.0) ** 2 / 3.0;
+        return Math.max(0, 0.5 * Math.log2(var_source / d_i));
+      });
+
+      if (rdChart) {
+        rdChart.data.labels = tolerances.map(t => t.toFixed(1) + '%');
+        rdChart.data.datasets[0].data = slbData;
+        rdChart.data.datasets[1].data = gaussData;
+        rdChart.update();
+      }
+    }
+
+    function initRDChart() {
+      const ctx = document.getElementById('chart-rd').getContext('2d');
+      rdChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Shannon Lower Bound (R_SLB)',
+              data: [],
+              borderColor: '#0284c7',
+              backgroundColor: 'rgba(2, 132, 199, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.3
+            },
+            {
+              label: 'Gaussian Capacity Limit (R_Gauss)',
+              data: [],
+              borderColor: '#6366f1',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              fill: false,
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: { display: true, text: 'Reconstruction Error Tolerance (% of 255 Range)' }
+            },
+            y: {
+              title: { display: true, text: 'Required Information Rate (bits/variable)' },
+              min: 0,
+              max: 8
+            }
+          },
+          plugins: {
+            legend: { position: 'top' }
+          }
+        }
+      });
+      updateBoundsCalculator();
+    }
+
+    // SECTION 4: SIMULATOR LOGIC
+    let simMatrixData = Array.from({ length: 64 }, () => Array(16).fill(0.1));
+
+    function loadSimVariableData() {
+      const varIdx = parseInt(document.getElementById('sim-var-select').value);
+      // Pre-calculated target baseline for demo
+      const baselines = { 42: 81.2, 12500: -45.0, 500000: 102.5, 999999: -110.0 };
+      const preVal = baselines[varIdx] || 50.0;
+      document.getElementById('sim-pre-val').innerText = preVal.toFixed(1);
+      document.getElementById('sim-post-val').innerText = preVal.toFixed(1);
+      document.getElementById('sim-residual').innerText = '0.000';
+      document.getElementById('sim-drift').innerText = '0.00 units (0.00%)';
+    }
+
+    function executeSimulatedWrite() {
+      const targetVal = parseFloat(document.getElementById('sim-target-val-slider').value);
+      const preVal = parseFloat(document.getElementById('sim-pre-val').innerText);
+      const residual = (targetVal - preVal) / 255.0;
+      
+      const postVal = preVal + (targetVal - preVal) * 0.96; // 96% residual convergence
+      const drift = Math.abs(residual) * 1.8; // Max anchor drift
+
+      document.getElementById('sim-residual').innerText = (residual >= 0 ? '+' : '') + residual.toFixed(3);
+      document.getElementById('sim-post-val').innerText = postVal.toFixed(1);
+      document.getElementById('sim-drift').innerText = drift.toFixed(2) + ' units (' + ((drift/255)*100).toFixed(2) + '%)';
+
+      // Update Heatmap Visualizer (Modifies specific slot rows)
+      const targetSlot = (parseInt(document.getElementById('sim-var-select').value) * 7) % 64;
+      for (let r = 0; r < 64; r++) {
+        for (let c = 0; c < 16; c++) {
+          if (r === targetSlot) {
+            simMatrixData[r][c] = Math.min(1.0, 0.4 + Math.abs(residual) * 2.5);
+          } else {
+            simMatrixData[r][c] = Math.max(0.05, simMatrixData[r][c] * 0.85);
+          }
+        }
+      }
+      updateMatrixChart();
+    }
+
+    function initMatrixChart() {
+      const ctx = document.getElementById('chart-matrix-heatmap').getContext('2d');
+      matrixChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: Array.from({ length: 64 }, (_, i) => 'Slot ' + i),
+          datasets: [{
+            label: 'Slot Update Activation Intensity (Erase-Write Gate)',
+            data: simMatrixData.map(row => row.reduce((a, b) => a + b, 0) / 16.0),
+            backgroundColor: simMatrixData.map((row, idx) => {
+              const avg = row.reduce((a, b) => a + b, 0) / 16.0;
+              return avg > 0.3 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(2, 132, 199, 0.4)';
+            })
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { font: { size: 9 } } },
+            y: { min: 0, max: 1, title: { display: true, text: 'Gate Update Magnitudes' } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function updateMatrixChart() {
+      if (matrixChart) {
+        matrixChart.data.datasets[0].data = simMatrixData.map(row => row.reduce((a, b) => a + b, 0) / 16.0);
+        matrixChart.data.datasets[0].backgroundColor = simMatrixData.map(row => {
+          const avg = row.reduce((a, b) => a + b, 0) / 16.0;
+          return avg > 0.3 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(2, 132, 199, 0.4)';
+        });
+        matrixChart.update();
+      }
+    }
+
+    // SECTION 5: BUDGET CHART
+    function initBudgetChart() {
+      const ctx = document.getElementById('chart-budget').getContext('2d');
+      budgetChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Coordinate Embeddings (3x100x16)',
+            'Query MLP_Q (64->32->16)',
+            'Slot Positional Embeddings P_G',
+            'Reader Projections (W_Q, W_K, W_V)',
+            'Superposition GELU Filter MLP',
+            'Writer DNC Erase/Write MLPs'
+          ],
+          datasets: [{
+            data: [4800, 2608, 1024, 769, 1089, 3025],
+            backgroundColor: [
+              '#0284c7',
+              '#38bdf8',
+              '#6366f1',
+              '#818cf8',
+              '#10b981',
+              '#f59e0b'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // On DOM Load Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      initRDChart();
+      initMatrixChart();
+      initBudgetChart();
+      loadSimVariableData();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "title": "ERA5 static maps 64x32",
+  "id": "shobhitranjan2005/era5-static-64x32",
+  "subtitle": "Surface height and land/sea share on the 64x32 ERA5 grid (WeatherBench 2)",
+  "licenses": [{"name": "CC-BY-4.0"}]
+}

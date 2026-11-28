@@ -1,0 +1,245 @@
+[{"stream_name":"stdout","time":9.410581701,"data":"Tesla T4 | train 87,660 maps 1959-01-01..2018-12-31 | val 2,924 | test 2,960 maps 2021-01-01..2023-01-10\n"}
+,{"stream_name":"stdout","time":9.475907385,"data":"model 57,449 params (v0: 23,273) | G = 16 x 8 = 128 values | 2,048 variables per map\n"}
+,{"stream_name":"stdout","time":10.361501203,"data":"PCA (same 128 numbers) on val: avg error 0.85 C | within +-5.1: 97.34%   \u003c- the line to beat\n"}
+,{"stream_name":"stdout","time":12.429129731,"data":"smoke test OK\n"}
+,{"stream_name":"stderr","time":41.519596317,"data":"W1024 10:06:32.174000 7 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":49.98645945,"data":"torch.compile OK (33s)\n"}
+,{"stream_name":"stdout","time":72.617444148,"data":"step    300 |   0.4 min | loss 0.03882 | val avg error 7.06 steps (3.68 C) | within +-5.1:  54.35% [##.......................]\n"}
+,{"stream_name":"stdout","time":72.617488292,"data":"speed: 13.3 steps/s -\u003e 20,000 steps would take about 25 min (limit 40 min)\n"}
+,{"stream_name":"stdout","time":95.285183733,"data":"step    600 |   0.8 min | loss 0.00469 | val avg error 5.60 steps (2.92 C) | within +-5.1:  63.28% [#######..................]\n"}
+,{"stream_name":"stdout","time":118.188845285,"data":"step    900 |   1.1 min | loss 0.00357 | val avg error 5.28 steps (2.75 C) | within +-5.1:  65.60% [########.................]\n"}
+,{"stream_name":"stdout","time":141.378674204,"data":"step   1200 |   1.5 min | loss 0.00321 | val avg error 5.02 steps (2.62 C) | within +-5.1:  67.73% [#########................]\n"}
+,{"stream_name":"stdout","time":164.910496137,"data":"step   1500 |   1.9 min | loss 0.00323 | val avg error 4.92 steps (2.57 C) | within +-5.1:  68.56% [#########................]\n"}
+,{"stream_name":"stdout","time":188.241819929,"data":"step   1800 |   2.3 min | loss 0.00294 | val avg error 4.85 steps (2.53 C) | within +-5.1:  68.93% [#########................]\n"}
+,{"stream_name":"stdout","time":211.490164406,"data":"step   2100 |   2.7 min | loss 0.00292 | val avg error 4.82 steps (2.51 C) | within +-5.1:  69.67% [##########...............]\n"}
+,{"stream_name":"stdout","time":234.846171157,"data":"step   2400 |   3.1 min | loss 0.00275 | val avg error 4.59 steps (2.39 C) | within +-5.1:  71.38% [###########..............]\n"}
+,{"stream_name":"stdout","time":258.282803075,"data":"step   2700 |   3.5 min | loss 0.00260 | val avg error 4.35 steps (2.27 C) | within +-5.1:  73.20% [############.............]\n"}
+,{"stream_name":"stdout","time":281.667923234,"data":"step   3000 |   3.9 min | loss 0.00248 | val avg error 4.47 steps (2.33 C) | within +-5.1:  72.64% [###########..............]\n"}
+,{"stream_name":"stdout","time":281.668013651,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":281.66805054,"data":" 97.5 |---------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":281.668057382,"data":" 95.0 |---------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":281.668061786,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":281.668065893,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":281.668069844,"data":" 87.5 |\n"}
+,{"stream_name":"stdout","time":281.668073785,"data":" 85.0 |\n"}
+,{"stream_name":"stdout","time":281.668077752,"data":" 82.5 |---------- v0 82.6%\n"}
+,{"stream_name":"stdout","time":281.668081823,"data":" 80.0 |\n"}
+,{"stream_name":"stdout","time":281.668085699,"data":" 77.5 |\n"}
+,{"stream_name":"stdout","time":281.668089652,"data":" 75.0 |\n"}
+,{"stream_name":"stdout","time":281.668094348,"data":" 72.5 |        **\n"}
+,{"stream_name":"stdout","time":281.668099508,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":281.668133634,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":281.668138667,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":281.668142307,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":281.66814624,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":281.66814963,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":281.668153272,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":281.668156624,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":281.668159852,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":281.668163518,"data":"      +----------\u003e steps\n"}
+,{"stream_name":"stdout","time":305.019438122,"data":"step   3300 |   4.3 min | loss 0.00237 | val avg error 4.14 steps (2.16 C) | within +-5.1:  74.79% [############.............]\n"}
+,{"stream_name":"stdout","time":328.443035145,"data":"step   3600 |   4.6 min | loss 0.00228 | val avg error 4.16 steps (2.17 C) | within +-5.1:  74.55% [############.............]\n"}
+,{"stream_name":"stdout","time":351.894035529,"data":"step   3900 |   5.0 min | loss 0.00221 | val avg error 4.04 steps (2.11 C) | within +-5.1:  75.79% [#############............]\n"}
+,{"stream_name":"stdout","time":375.353663676,"data":"step   4200 |   5.4 min | loss 0.00213 | val avg error 3.92 steps (2.04 C) | within +-5.1:  76.58% [#############............]\n"}
+,{"stream_name":"stdout","time":398.800729183,"data":"step   4500 |   5.8 min | loss 0.00208 | val avg error 3.90 steps (2.03 C) | within +-5.1:  76.83% [#############............]\n"}
+,{"stream_name":"stdout","time":422.236015564,"data":"step   4800 |   6.2 min | loss 0.00197 | val avg error 3.91 steps (2.04 C) | within +-5.1:  76.48% [#############............]\n"}
+,{"stream_name":"stdout","time":445.678674494,"data":"step   5100 |   6.6 min | loss 0.00190 | val avg error 3.76 steps (1.96 C) | within +-5.1:  77.89% [##############...........]\n"}
+,{"stream_name":"stdout","time":469.12062802,"data":"step   5400 |   7.0 min | loss 0.00186 | val avg error 3.85 steps (2.01 C) | within +-5.1:  77.13% [##############...........]\n"}
+,{"stream_name":"stdout","time":492.572839633,"data":"step   5700 |   7.4 min | loss 0.00178 | val avg error 3.62 steps (1.89 C) | within +-5.1:  78.94% [##############...........]\n"}
+,{"stream_name":"stdout","time":516.045318335,"data":"step   6000 |   7.8 min | loss 0.00173 | val avg error 3.63 steps (1.90 C) | within +-5.1:  78.81% [##############...........]\n"}
+,{"stream_name":"stdout","time":516.045591558,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":516.045611936,"data":" 97.5 |-------------------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":516.045617791,"data":" 95.0 |-------------------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":516.045622875,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":516.045627053,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":516.04563198,"data":" 87.5 |\n"}
+,{"stream_name":"stdout","time":516.045635859,"data":" 85.0 |\n"}
+,{"stream_name":"stdout","time":516.045640065,"data":" 82.5 |-------------------- v0 82.6%\n"}
+,{"stream_name":"stdout","time":516.0456443,"data":" 80.0 |\n"}
+,{"stream_name":"stdout","time":516.045648539,"data":" 77.5 |                * **\n"}
+,{"stream_name":"stdout","time":516.045653076,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":516.045657728,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":516.045662601,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":516.045666671,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":516.045670935,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":516.045688215,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":516.045692475,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":516.04569589,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":516.045699048,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":516.045702307,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":516.04570562,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":516.045708975,"data":"      +--------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":539.540467477,"data":"step   6300 |   8.2 min | loss 0.00167 | val avg error 3.66 steps (1.91 C) | within +-5.1:  78.53% [##############...........]\n"}
+,{"stream_name":"stdout","time":563.047031612,"data":"step   6600 |   8.6 min | loss 0.00162 | val avg error 3.65 steps (1.90 C) | within +-5.1:  78.74% [##############...........]\n"}
+,{"stream_name":"stdout","time":586.54221236,"data":"step   6900 |   8.9 min | loss 0.00155 | val avg error 3.43 steps (1.79 C) | within +-5.1:  80.64% [###############..........]\n"}
+,{"stream_name":"stdout","time":610.057880573,"data":"step   7200 |   9.3 min | loss 0.00149 | val avg error 3.55 steps (1.85 C) | within +-5.1:  80.01% [###############..........]\n"}
+,{"stream_name":"stdout","time":633.557421175,"data":"step   7500 |   9.7 min | loss 0.00143 | val avg error 3.34 steps (1.74 C) | within +-5.1:  81.42% [################.........]\n"}
+,{"stream_name":"stdout","time":657.074953853,"data":"step   7800 |  10.1 min | loss 0.00139 | val avg error 3.26 steps (1.70 C) | within +-5.1:  82.06% [################.........]\n"}
+,{"stream_name":"stdout","time":680.564604982,"data":"step   8100 |  10.5 min | loss 0.00133 | val avg error 3.23 steps (1.68 C) | within +-5.1:  82.16% [################.........]\n"}
+,{"stream_name":"stdout","time":704.14872299,"data":"step   8400 |  10.9 min | loss 0.00129 | val avg error 3.17 steps (1.65 C) | within +-5.1:  82.86% [################.........]\n"}
+,{"stream_name":"stdout","time":727.726081376,"data":"step   8700 |  11.3 min | loss 0.00125 | val avg error 3.12 steps (1.63 C) | within +-5.1:  83.28% [#################........]\n"}
+,{"stream_name":"stdout","time":751.280339952,"data":"step   9000 |  11.7 min | loss 0.00122 | val avg error 3.15 steps (1.64 C) | within +-5.1:  83.31% [#################........]\n"}
+,{"stream_name":"stdout","time":751.280602139,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":751.280655434,"data":" 97.5 |------------------------------ goal 99.0%\n"}
+,{"stream_name":"stdout","time":751.28066246,"data":" 95.0 |------------------------------ PCA 97.3%\n"}
+,{"stream_name":"stdout","time":751.280666502,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":751.280670265,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":751.280673956,"data":" 87.5 |\n"}
+,{"stream_name":"stdout","time":751.280677631,"data":" 85.0 |\n"}
+,{"stream_name":"stdout","time":751.280681602,"data":" 82.5 |---------------------------*** v0 82.6%\n"}
+,{"stream_name":"stdout","time":751.280685544,"data":" 80.0 |                      *****\n"}
+,{"stream_name":"stdout","time":751.280689587,"data":" 77.5 |                * ****\n"}
+,{"stream_name":"stdout","time":751.280693475,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":751.280697303,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":751.280700949,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":751.280704706,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":751.280708481,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":751.280732397,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":751.280752631,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":751.280756297,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":751.280759058,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":751.280761727,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":751.280764553,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":751.280767621,"data":"      +------------------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":774.849667394,"data":"step   9300 |  12.1 min | loss 0.00119 | val avg error 3.10 steps (1.61 C) | within +-5.1:  83.70% [#################........]\n"}
+,{"stream_name":"stdout","time":798.412644841,"data":"step   9600 |  12.5 min | loss 0.00116 | val avg error 3.06 steps (1.59 C) | within +-5.1:  84.15% [#################........]\n"}
+,{"stream_name":"stdout","time":821.914556457,"data":"step   9900 |  12.9 min | loss 0.00113 | val avg error 2.96 steps (1.55 C) | within +-5.1:  84.72% [#################........]\n"}
+,{"stream_name":"stdout","time":845.448682326,"data":"step  10200 |  13.3 min | loss 0.00111 | val avg error 2.95 steps (1.54 C) | within +-5.1:  84.81% [#################........]\n"}
+,{"stream_name":"stdout","time":868.976309097,"data":"step  10500 |  13.6 min | loss 0.00109 | val avg error 2.95 steps (1.54 C) | within +-5.1:  84.84% [#################........]\n"}
+,{"stream_name":"stdout","time":892.552667139,"data":"step  10800 |  14.0 min | loss 0.00106 | val avg error 2.89 steps (1.51 C) | within +-5.1:  85.48% [##################.......]\n"}
+,{"stream_name":"stdout","time":916.088987242,"data":"step  11100 |  14.4 min | loss 0.00104 | val avg error 2.89 steps (1.51 C) | within +-5.1:  85.57% [##################.......]\n"}
+,{"stream_name":"stdout","time":939.670653492,"data":"step  11400 |  14.8 min | loss 0.00103 | val avg error 2.88 steps (1.50 C) | within +-5.1:  85.54% [##################.......]\n"}
+,{"stream_name":"stdout","time":963.219493455,"data":"step  11700 |  15.2 min | loss 0.00101 | val avg error 2.92 steps (1.52 C) | within +-5.1:  85.32% [##################.......]\n"}
+,{"stream_name":"stdout","time":986.826194341,"data":"step  12000 |  15.6 min | loss 0.00099 | val avg error 2.88 steps (1.50 C) | within +-5.1:  85.75% [##################.......]\n"}
+,{"stream_name":"stdout","time":986.826609101,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":986.826633337,"data":" 97.5 |---------------------------------------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":986.826638387,"data":" 95.0 |---------------------------------------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":986.826642728,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":986.826646677,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":986.826650716,"data":" 87.5 |\n"}
+,{"stream_name":"stdout","time":986.826655357,"data":" 85.0 |                                   *****\n"}
+,{"stream_name":"stdout","time":986.826660296,"data":" 82.5 |---------------------------********----- v0 82.6%\n"}
+,{"stream_name":"stdout","time":986.826664774,"data":" 80.0 |                      *****\n"}
+,{"stream_name":"stdout","time":986.826669952,"data":" 77.5 |                * ****\n"}
+,{"stream_name":"stdout","time":986.826674668,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":986.826679349,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":986.826684041,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":986.82668808,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":986.826691991,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":986.826696001,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":986.826714496,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":986.826717752,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":986.826720897,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":986.826724061,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":986.826727247,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":986.826730583,"data":"      +----------------------------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":1010.434888147,"data":"step  12300 |  16.0 min | loss 0.00098 | val avg error 2.85 steps (1.48 C) | within +-5.1:  85.91% [##################.......]\n"}
+,{"stream_name":"stdout","time":1034.102370693,"data":"step  12600 |  16.4 min | loss 0.00097 | val avg error 2.81 steps (1.47 C) | within +-5.1:  86.30% [##################.......]\n"}
+,{"stream_name":"stdout","time":1057.755156261,"data":"step  12900 |  16.8 min | loss 0.00096 | val avg error 2.82 steps (1.47 C) | within +-5.1:  86.39% [##################.......]\n"}
+,{"stream_name":"stdout","time":1081.342934339,"data":"step  13200 |  17.2 min | loss 0.00094 | val avg error 2.75 steps (1.43 C) | within +-5.1:  86.80% [##################.......]\n"}
+,{"stream_name":"stdout","time":1104.924986078,"data":"step  13500 |  17.6 min | loss 0.00093 | val avg error 2.76 steps (1.44 C) | within +-5.1:  86.74% [##################.......]\n"}
+,{"stream_name":"stdout","time":1128.488797916,"data":"step  13800 |  18.0 min | loss 0.00092 | val avg error 2.75 steps (1.43 C) | within +-5.1:  86.89% [##################.......]\n"}
+,{"stream_name":"stdout","time":1152.023931925,"data":"step  14100 |  18.4 min | loss 0.00091 | val avg error 2.72 steps (1.42 C) | within +-5.1:  87.10% [###################......]\n"}
+,{"stream_name":"stdout","time":1175.574838269,"data":"step  14400 |  18.8 min | loss 0.00091 | val avg error 2.74 steps (1.43 C) | within +-5.1:  87.12% [###################......]\n"}
+,{"stream_name":"stdout","time":1199.160694385,"data":"step  14700 |  19.2 min | loss 0.00090 | val avg error 2.71 steps (1.42 C) | within +-5.1:  87.20% [###################......]\n"}
+,{"stream_name":"stdout","time":1222.734209013,"data":"step  15000 |  19.5 min | loss 0.00089 | val avg error 2.69 steps (1.40 C) | within +-5.1:  87.38% [###################......]\n"}
+,{"stream_name":"stdout","time":1222.734733245,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":1222.734755481,"data":" 97.5 |-------------------------------------------------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":1222.734761257,"data":" 95.0 |-------------------------------------------------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":1222.734765733,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":1222.734770344,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":1222.734774204,"data":" 87.5 |\n"}
+,{"stream_name":"stdout","time":1222.734778945,"data":" 85.0 |                                   ***************\n"}
+,{"stream_name":"stdout","time":1222.734783672,"data":" 82.5 |---------------------------********--------------- v0 82.6%\n"}
+,{"stream_name":"stdout","time":1222.73479566,"data":" 80.0 |                      *****\n"}
+,{"stream_name":"stdout","time":1222.734799807,"data":" 77.5 |                * ****\n"}
+,{"stream_name":"stdout","time":1222.734803948,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":1222.734807792,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":1222.734811756,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":1222.73481569,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":1222.734819843,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":1222.734824391,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":1222.734842235,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":1222.734845818,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":1222.734849022,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":1222.734852215,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":1222.73485551,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":1222.734858795,"data":"      +--------------------------------------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":1246.312369952,"data":"step  15300 |  19.9 min | loss 0.00089 | val avg error 2.69 steps (1.40 C) | within +-5.1:  87.40% [###################......]\n"}
+,{"stream_name":"stdout","time":1269.911186213,"data":"step  15600 |  20.3 min | loss 0.00088 | val avg error 2.69 steps (1.40 C) | within +-5.1:  87.52% [###################......]\n"}
+,{"stream_name":"stdout","time":1293.504520143,"data":"step  15900 |  20.7 min | loss 0.00087 | val avg error 2.69 steps (1.40 C) | within +-5.1:  87.48% [###################......]\n"}
+,{"stream_name":"stdout","time":1317.12824151,"data":"step  16200 |  21.1 min | loss 0.00087 | val avg error 2.68 steps (1.40 C) | within +-5.1:  87.54% [###################......]\n"}
+,{"stream_name":"stdout","time":1340.764689164,"data":"step  16500 |  21.5 min | loss 0.00086 | val avg error 2.67 steps (1.39 C) | within +-5.1:  87.68% [###################......]\n"}
+,{"stream_name":"stdout","time":1364.337779809,"data":"step  16800 |  21.9 min | loss 0.00086 | val avg error 2.66 steps (1.39 C) | within +-5.1:  87.71% [###################......]\n"}
+,{"stream_name":"stdout","time":1387.89754248,"data":"step  17100 |  22.3 min | loss 0.00086 | val avg error 2.66 steps (1.39 C) | within +-5.1:  87.73% [###################......]\n"}
+,{"stream_name":"stdout","time":1411.456463659,"data":"step  17400 |  22.7 min | loss 0.00086 | val avg error 2.66 steps (1.39 C) | within +-5.1:  87.78% [###################......]\n"}
+,{"stream_name":"stdout","time":1435.067368871,"data":"step  17700 |  23.1 min | loss 0.00085 | val avg error 2.66 steps (1.39 C) | within +-5.1:  87.81% [###################......]\n"}
+,{"stream_name":"stdout","time":1458.905409017,"data":"step  18000 |  23.5 min | loss 0.00085 | val avg error 2.65 steps (1.38 C) | within +-5.1:  87.86% [###################......]\n"}
+,{"stream_name":"stdout","time":1458.905796289,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":1458.905819241,"data":" 97.5 |------------------------------------------------------------ goal 99.0%\n"}
+,{"stream_name":"stdout","time":1458.905825333,"data":" 95.0 |------------------------------------------------------------ PCA 97.3%\n"}
+,{"stream_name":"stdout","time":1458.90582991,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":1458.905834831,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":1458.905838977,"data":" 87.5 |                                                   * *******\n"}
+,{"stream_name":"stdout","time":1458.90584329,"data":" 85.0 |                                   **************** *\n"}
+,{"stream_name":"stdout","time":1458.905847468,"data":" 82.5 |---------------------------********------------------------- v0 82.6%\n"}
+,{"stream_name":"stdout","time":1458.905851632,"data":" 80.0 |                      *****\n"}
+,{"stream_name":"stdout","time":1458.9058558,"data":" 77.5 |                * ****\n"}
+,{"stream_name":"stdout","time":1458.905861708,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":1458.905868868,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":1458.90587183,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":1458.90587462,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":1458.905944318,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":1458.905949365,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":1458.905952985,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":1458.905956076,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":1458.905959196,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":1458.905962382,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":1458.905965711,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":1458.90596925,"data":"      +------------------------------------------------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":1482.796126316,"data":"step  18300 |  23.9 min | loss 0.00085 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.90% [###################......]\n"}
+,{"stream_name":"stdout","time":1506.634052741,"data":"step  18600 |  24.3 min | loss 0.00085 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.92% [###################......]\n"}
+,{"stream_name":"stdout","time":1530.473507028,"data":"step  18900 |  24.7 min | loss 0.00085 | val avg error 2.65 steps (1.38 C) | within +-5.1:  87.93% [###################......]\n"}
+,{"stream_name":"stdout","time":1554.255138256,"data":"step  19200 |  25.1 min | loss 0.00085 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.95% [###################......]\n"}
+,{"stream_name":"stdout","time":1577.954882775,"data":"step  19500 |  25.5 min | loss 0.00084 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.94% [###################......]\n"}
+,{"stream_name":"stdout","time":1601.607864134,"data":"step  19800 |  25.9 min | loss 0.00084 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.95% [###################......]\n"}
+,{"stream_name":"stdout","time":1617.595429687,"data":"step  20000 |  26.1 min | loss 0.00084 | val avg error 2.64 steps (1.38 C) | within +-5.1:  87.94% [###################......]\n"}
+,{"stream_name":"stdout","time":1618.823401529,"data":"\n"}
+,{"stream_name":"stdout","time":1618.823440194,"data":"% within +-5.1 | one column = 300 steps | * = this run | - = reference line\n"}
+,{"stream_name":"stdout","time":1618.823458933,"data":" 97.5 |------------------------------------------------------------------- goal 99.0%\n"}
+,{"stream_name":"stdout","time":1618.823464304,"data":" 95.0 |------------------------------------------------------------------- PCA 97.3%\n"}
+,{"stream_name":"stdout","time":1618.823469164,"data":" 92.5 |\n"}
+,{"stream_name":"stdout","time":1618.823474159,"data":" 90.0 |\n"}
+,{"stream_name":"stdout","time":1618.823478878,"data":" 87.5 |                                                   * **************\n"}
+,{"stream_name":"stdout","time":1618.823483867,"data":" 85.0 |                                   **************** *\n"}
+,{"stream_name":"stdout","time":1618.823488605,"data":" 82.5 |---------------------------********-------------------------------- v0 82.6%\n"}
+,{"stream_name":"stdout","time":1618.823493088,"data":" 80.0 |                      *****\n"}
+,{"stream_name":"stdout","time":1618.82349719,"data":" 77.5 |                * ****\n"}
+,{"stream_name":"stdout","time":1618.823501264,"data":" 75.0 |            **** *\n"}
+,{"stream_name":"stdout","time":1618.823505299,"data":" 72.5 |        ****\n"}
+,{"stream_name":"stdout","time":1618.82351121,"data":" 70.0 |       *\n"}
+,{"stream_name":"stdout","time":1618.823518716,"data":" 67.5 |   ****\n"}
+,{"stream_name":"stdout","time":1618.823521554,"data":" 65.0 |  *\n"}
+,{"stream_name":"stdout","time":1618.823524218,"data":" 62.5 | *\n"}
+,{"stream_name":"stdout","time":1618.823526969,"data":" 60.0 |\n"}
+,{"stream_name":"stdout","time":1618.823529782,"data":" 57.5 |\n"}
+,{"stream_name":"stdout","time":1618.823554929,"data":" 55.0 |\n"}
+,{"stream_name":"stdout","time":1618.823559092,"data":" 52.5 |*\n"}
+,{"stream_name":"stdout","time":1618.823562794,"data":" 50.0 |\n"}
+,{"stream_name":"stdout","time":1618.823566204,"data":"      +-------------------------------------------------------------------\u003e steps\n"}
+,{"stream_name":"stdout","time":1618.823569856,"data":"\n"}
+,{"stream_name":"stdout","time":1618.823573399,"data":"=== TEST (2021-2023, maps never seen in training) ===\n"}
+,{"stream_name":"stdout","time":1618.823576702,"data":"v1 (this run)           avg error  2.65 steps (1.38 C) | within +-5.1:  87.83% | within +-7.65:  94.38% | worst 1%: 12.0 | max: 36\n"}
+,{"stream_name":"stdout","time":1618.82357975,"data":"v0 (last run)           avg error  3.21 steps (1.67 C) | within +-5.1:  82.51% | within +-7.65:  90.57% | worst 1%: 15.0 | max: 46\n"}
+,{"stream_name":"stdout","time":1618.823582868,"data":"PCA (same 128 numbers)  avg error  1.64 steps (0.85 C) | within +-5.1:  97.24% | within +-7.65:  99.32% | worst 1%: 7.0 | max: 25\n"}
+,{"stream_name":"stdout","time":1618.82358643,"data":"mean map only           avg error  9.62 steps (5.02 C) | within +-5.1:  51.17% | within +-7.65:  59.68% | worst 1%: 45.0 | max: 91\n"}
+,{"stream_name":"stdout","time":1618.823590258,"data":"rules: v1 57,449 params | v0 23,273 params | PCA 264,192 numbers\n"}
+,{"stream_name":"stdout","time":1620.377654353,"data":"\u003cIPython.core.display.Image object\u003e\n"}
+,{"stream_name":"stdout","time":1621.031872649,"data":"\u003cIPython.core.display.Image object\u003e\n"}
+,{"stream_name":"stderr","time":1626.66256937,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1626.662833903,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1626.889541578,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1626.889574151,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1627.639553012,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1628.226187486,"data":"[NbConvertApp] Writing 413819 bytes to __results__.html\n"}
+]

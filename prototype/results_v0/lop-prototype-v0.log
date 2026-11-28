@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":13.546501229,"data":"Tesla T4 | train 87,660 maps 1959-01-01..2018-12-31 | val 2,924 | test 2,960 maps 2021-01-01..2023-01-10\n"}
+,{"stream_name":"stdout","time":13.653648221,"data":"model 23,273 params | G = 16 x 8 = 128 values | 2,048 variables per map\n"}
+,{"stream_name":"stdout","time":16.20249963,"data":"smoke test OK\n"}
+,{"stream_name":"stdout","time":465.674563561,"data":"step   2000 |   7.4 min | loss 0.00262 | val avg error 4.62 steps (2.41 °C) | within ±5.1: 71.02%\n"}
+,{"stream_name":"stdout","time":912.714603645,"data":"step   4000 |  14.9 min | loss 0.00202 | val avg error 4.10 steps (2.14 °C) | within ±5.1: 74.98%\n"}
+,{"stream_name":"stdout","time":1359.824880844,"data":"step   6000 |  22.3 min | loss 0.00158 | val avg error 3.54 steps (1.85 °C) | within ±5.1: 79.52%\n"}
+,{"stream_name":"stdout","time":1806.889750935,"data":"step   8000 |  29.8 min | loss 0.00138 | val avg error 3.35 steps (1.75 °C) | within ±5.1: 81.27%\n"}
+,{"stream_name":"stdout","time":2253.930670277,"data":"step  10000 |  37.2 min | loss 0.00128 | val avg error 3.23 steps (1.69 °C) | within ±5.1: 82.33%\n"}
+,{"stream_name":"stdout","time":2701.00195333,"data":"step  12000 |  44.7 min | loss 0.00124 | val avg error 3.20 steps (1.67 °C) | within ±5.1: 82.63%\n"}
+,{"stream_name":"stdout","time":2724.686807403,"data":"\n"}
+,{"stream_name":"stdout","time":2724.686843719,"data":"=== TEST (2021-2023, maps never seen in training) ===\n"}
+,{"stream_name":"stdout","time":2724.686848432,"data":"test_model             avg error  3.21 steps (1.67 °C) | within ±5.1:  82.51% | within ±7.65:  90.57% | worst 1%: 15.0 | max: 46\n"}
+,{"stream_name":"stdout","time":2724.686852582,"data":"test_pca_same_G_size   avg error  1.64 steps (0.85 °C) | within ±5.1:  97.24% | within ±7.65:  99.32% | worst 1%: 7.0 | max: 25\n"}
+,{"stream_name":"stdout","time":2724.686856585,"data":"test_mean_map_only     avg error  9.62 steps (5.02 °C) | within ±5.1:  51.17% | within ±7.65:  59.68% | worst 1%: 45.0 | max: 91\n"}
+,{"stream_name":"stdout","time":2724.686875152,"data":"model rules: 23,273 params | PCA rules: 264,192 numbers\n"}
+,{"stream_name":"stderr","time":2730.526330749,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2730.526361526,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2730.816885009,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2730.816916756,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2731.684129047,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2732.769281128,"data":"[NbConvertApp] Writing 361791 bytes to __results__.html\n"}
+]

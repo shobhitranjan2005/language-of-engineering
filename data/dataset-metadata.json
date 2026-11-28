@@ -1,0 +1,6 @@
+{
+  "title": "ERA5 2m temperature 64x32 INT8",
+  "id": "shobhitranjan2005/era5-t2m-64x32-int8",
+  "subtitle": "93,544 global 2m temperature maps (6-hourly, 1959-2023) as INT8",
+  "licenses": [{"name": "CC-BY-4.0"}]
+}
